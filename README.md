@@ -3,9 +3,7 @@
 A car rental website. Customers register, book a car and make a demo payment. The admin approves bookings and manages
 cars, users and feedback.
 
-Built with HTML, CSS, JavaScript, Node.js, Express and MongoDB. It is a rebuild of an earlier PHP + MySQL version of the
-same project.
-
+Built with HTML, CSS, JavaScript, Node.js, Express and MongoDB. 
 | | |
 | --- | --- |
 | ![Home page](docs/screenshots/home.jpg) | ![Car list](docs/screenshots/cars.jpg) |
