@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAR BOOKING</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    body { background: #222 url('/images/book.jpg') center / cover no-repeat fixed; }
+  </style>
+</head>
+<body class="nav-light">
+  <nav class="navbar">
+    <h2 class="logo">CaRs</h2>
+    <ul class="menu">
+      <li><a href="/cardetails.html">HOME</a></li>
+      <li><a href="/aboutus.html">ABOUT</a></li>
+      <li><a href="/contactus.html">CONTACT</a></li>
+      <li><a href="/feedback.html">FEEDBACK</a></li>
+      <li><button class="logout" type="button" data-logout>LOGOUT</button></li>
+      <li class="hello"><img src="/images/profile.png" alt="">HELLO! <span data-username></span></li>
+    </ul>
+  </nav>
+
+  <form class="form-card" id="booking">
+    <h2>BOOKING</h2>
+    <h2>CAR NAME : <span id="carName"></span></h2>
+
+    <label for="place">BOOKING PLACE :</label>
+    <input type="text" id="place" name="place" placeholder="Enter Booking Place" required>
+
+    <label for="bookDate">BOOKING DATE :</label>
+    <input type="date" id="bookDate" name="bookDate" required>
+
+    <label for="duration">DURATION :</label>
+    <input type="number" id="duration" name="duration" min="1" max="30" placeholder="Enter Rent Period (in days)" required>
+
+    <label for="phone">PHONE NUMBER :</label>
+    <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="10 digits" placeholder="Enter Your Phone Number" required>
+
+    <label for="destination">DESTINATION :</label>
+    <input type="text" id="destination" name="destination" placeholder="Enter Your Destination" required>
+
+    <label for="returnDate">RETURN DATE :</label>
+    <input type="date" id="returnDate" name="returnDate" required>
+
+    <button class="btn" type="submit">BOOK</button>
+  </form>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/booking.js"></script>
+</body>
+</html>

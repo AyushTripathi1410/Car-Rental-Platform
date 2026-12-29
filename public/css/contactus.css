@@ -1,0 +1,115 @@
+body {
+  padding: 50px 20px;
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('../images/contact.jpg') center / cover no-repeat fixed;
+  font-family: 'Poppins', sans-serif;
+}
+
+h1 {
+  color: orange;
+  font-size: 36px;
+  font-weight: 900;
+  text-align: center;
+}
+
+main {
+  max-width: 1150px;
+  margin: 50px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  font-weight: 600;
+}
+
+.box .icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 60px;
+  height: 60px;
+  background: orange;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+.box h3 {
+  color: white;
+}
+
+.box p {
+  color: orange;
+}
+
+form {
+  width: 450px;
+  max-width: 100%;
+  padding: 40px;
+  background: white;
+  border-radius: 10px;
+}
+
+form h2 {
+  color: orange;
+  font-size: 30px;
+}
+
+form label {
+  display: block;
+  position: relative;
+  margin-top: 22px;
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 5px 0;
+  border: none;
+  border-bottom: 2px solid #333;
+  outline: none;
+  resize: none;
+  font: 16px 'Poppins', sans-serif;
+}
+
+form label span {
+  position: absolute;
+  left: 0;
+  top: 5px;
+  color: #666;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+/* The label moves up when the field is used */
+form :focus ~ span,
+form :not(:placeholder-shown) ~ span {
+  top: -14px;
+  color: #e91e63;
+  font-size: 12px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.buttons .btn {
+  background: orange;
+  color: white;
+  border-radius: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.buttons .btn:hover {
+  background: #ff7200;
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REGISTRATION</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+  <header>
+    <a class="btn back-home" href="/">HOME</a>
+    <h1>JOIN OUR FAMILY OF CARS!</h1>
+  </header>
+
+  <form class="form-card" id="register">
+    <h2>Register Here</h2>
+
+    <label for="firstName">First Name :</label>
+    <input type="text" id="firstName" name="firstName" placeholder="Enter Your First Name" autocomplete="given-name" required>
+
+    <label for="lastName">Last Name :</label>
+    <input type="text" id="lastName" name="lastName" placeholder="Enter Your Last Name" autocomplete="family-name" required>
+
+    <label for="email">Email :</label>
+    <input type="email" id="email" name="email" placeholder="Enter Valid Email" autocomplete="email" required>
+
+    <label for="licenseNumber">Your License number :</label>
+    <input type="text" id="licenseNumber" name="licenseNumber" placeholder="Enter Your License number" required>
+
+    <label for="phone">Phone Number :</label>
+    <input type="tel" id="phone" name="phone" placeholder="Enter Your Phone Number" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" title="10 digits" autocomplete="tel-national" required>
+
+    <label for="password">Password :</label>
+    <input type="password" id="password" name="password" placeholder="Enter Password" autocomplete="new-password" maxlength="72"
+      pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+      title="Must contain at least one number and one uppercase and lowercase letter, and at least 8 or more characters" required>
+
+    <div id="message" hidden>
+      <h3>Password must contain the following:</h3>
+      <p data-rule="[a-z]">A <b>lowercase</b> letter</p>
+      <p data-rule="[A-Z]">A <b>capital (uppercase)</b> letter</p>
+      <p data-rule="[0-9]">A <b>number</b></p>
+      <p data-rule=".{8,}">Minimum <b>8 characters</b></p>
+    </div>
+
+    <label for="confirmPassword">Confirm Password :</label>
+    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter the password" autocomplete="new-password" required>
+
+    <fieldset>
+      <legend>Gender :</legend>
+      <label><input type="radio" name="gender" value="male" required> Male</label>
+      <label><input type="radio" name="gender" value="female"> Female</label>
+    </fieldset>
+
+    <button class="btn" type="submit">REGISTER</button>
+  </form>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/feedback.css">
+</head>
+<body>
+  <a class="btn go-home" href="/cardetails.html">Go To Home</a>
+
+  <main>
+    <h1><span>F</span>eedback.</h1>
+    <form id="feedback">
+      <label for="name">Name:</label>
+      <input type="text" id="name" readonly>
+      <label for="email">Email:</label>
+      <input type="email" id="email" readonly>
+      <label for="comment">Comments:</label>
+      <textarea id="comment" name="comment" rows="6" maxlength="6000" placeholder="Message" required></textarea>
+      <button class="btn" type="submit">SUBMIT</button>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    // Feedback always belongs to the logged-in user, so name and email are filled in
+    api('GET', '/api/me')
+      .then((user) => {
+        document.getElementById('name').value = `${user.firstName} ${user.lastName}`;
+        document.getElementById('email').value = user.email;
+      })
+      .catch(() => {});
+
+    onSubmit(document.getElementById('feedback'), async (form) => {
+      await api('POST', '/api/feedback', formData(form));
+      alert('Feedback Sent Successfully!! THANK YOU!!');
+      location.href = '/cardetails.html';
+    });
+  </script>
+</body>
+</html>

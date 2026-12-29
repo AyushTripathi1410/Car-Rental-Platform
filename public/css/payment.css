@@ -1,0 +1,118 @@
+body {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 6vw;
+  background: orange url('../images/paym.jpg') center / cover no-repeat fixed;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+main {
+  width: 640px;
+  max-width: 100%;
+}
+
+main h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.card {
+  padding: 1.5rem;
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05)), rgba(0, 0, 0, 0.25);
+  color: white;
+  border-radius: 1rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.5), -1px -1px 2px #aaa, 1px 1px 2px #555;
+  backdrop-filter: blur(0.8rem);
+  text-shadow: 0 2px 2px rgba(0, 0, 0, 0.4);
+  animation: card-enter 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card h1 {
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 500;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.row label {
+  flex: 1;
+  min-width: 0;
+}
+
+.row img {
+  width: 3rem;
+}
+
+.row i {
+  min-width: 55px;
+  font-size: 3rem;
+}
+
+.card input {
+  display: block;
+  width: 100%;
+  background: none;
+  color: white;
+  border: none;
+  border-bottom: dashed 0.2rem rgba(255, 255, 255, 0.35);
+  font: 1.2rem 'Poppins', sans-serif;
+}
+
+.card input.large {
+  font-size: clamp(1.2rem, 4vw, 2rem);
+}
+
+.card input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.card input:focus {
+  outline: none;
+  border-color: white;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.buttons .btn {
+  width: 200px;
+  color: white;
+  border-radius: 5px;
+  text-shadow: none;
+}
+
+.buttons .btn:hover {
+  color: #ff7200;
+}
+
+.note {
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+}
+
+@keyframes card-enter {
+  from {
+    transform: translateY(100vh);
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

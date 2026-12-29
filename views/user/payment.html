@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Form</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/payment.css">
+</head>
+<body>
+  <main>
+    <h2>TOTAL PAYMENT : <span id="total"></span></h2>
+
+    <form class="card" id="payment">
+      <h1>Enter Payment Information</h1>
+      <div class="row">
+        <label>Card Number
+          <input class="large" id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="19" required>
+        </label>
+        <img src="/images/chip.svg" alt="">
+      </div>
+      <div class="row">
+        <label>Expiry Date
+          <input id="expiry" name="expiry" type="text" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5" required>
+        </label>
+        <label>CVV
+          <input id="cvv" name="cvv" type="password" inputmode="numeric" autocomplete="cc-csc" placeholder="xxx" maxlength="4" required>
+        </label>
+        <i id="cardBrand" aria-hidden="true"></i>
+      </div>
+      <div class="buttons">
+        <button class="btn" type="submit">PAY NOW</button>
+        <a class="btn" href="/cancelbooking.html">CANCEL</a>
+      </div>
+      <p class="note">Demo payment: no money is taken. Do not enter a real card.</p>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/payment.js"></script>
+</body>
+</html>

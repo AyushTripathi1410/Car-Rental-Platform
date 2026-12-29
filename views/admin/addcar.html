@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMINISTRATOR</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    body { background: black url('/images/regs.jpg') center / cover no-repeat fixed; }
+  </style>
+</head>
+<body>
+  <a class="btn back-home" href="/adminvehicle.html">HOME</a>
+
+  <form class="form-card" id="addcar">
+    <h2>Enter Details Of New Car</h2>
+
+    <label for="name">Car Name :</label>
+    <input type="text" id="name" name="name" placeholder="Enter Car Name" required>
+
+    <label for="fuelType">Fuel Type :</label>
+    <input type="text" id="fuelType" name="fuelType" placeholder="Enter Fuel Type" required>
+
+    <label for="capacity">Capacity :</label>
+    <input type="number" id="capacity" name="capacity" min="1" placeholder="Enter Capacity Of Car" required>
+
+    <label for="price">Price :</label>
+    <input type="number" id="price" name="price" min="1" placeholder="Enter Price Of Car for One Day (in rupees)" required>
+
+    <label for="image">Car Image :</label>
+    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp" required>
+
+    <button class="btn" type="submit">ADD CAR</button>
+  </form>
+
+  <script src="/js/common.js"></script>
+  <script>
+    onSubmit(document.getElementById('addcar'), async (form) => {
+      const { message } = await api('POST', '/api/admin/cars', new FormData(form));
+      alert(message);
+      location.href = '/adminvehicle.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CANCEL BOOKING</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    form { padding: 150px 20px 20px; text-align: center; }
+    .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 100px; margin-top: 20px; }
+    .btn { width: 200px; border-radius: 5px; color: white; }
+  </style>
+</head>
+<body>
+  <form id="cancel">
+    <h1>ARE YOU SURE YOU WANT TO CANCEL YOUR BOOKING?</h1>
+    <div class="buttons">
+      <button class="btn" type="submit">CANCEL NOW</button>
+      <a class="btn" href="/payment.html">GO TO PAYMENT</a>
+    </div>
+  </form>
+
+  <script src="/js/common.js"></script>
+  <script>
+    onSubmit(document.getElementById('cancel'), async () => {
+      const booking = await api('GET', '/api/bookings/latest');
+      await api('DELETE', `/api/bookings/${booking._id}`);
+      location.replace('/cardetails.html');
+    });
+  </script>
+</body>
+</html>

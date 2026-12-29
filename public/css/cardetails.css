@@ -1,0 +1,42 @@
+.overview {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 25px;
+  width: min(600px, calc(100% - 24px));
+  min-height: 200px;
+  margin: 60px auto;
+  padding: 20px;
+  background: rgba(252, 249, 249, 0.85);
+  border-radius: 4px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.box img {
+  width: 225px;
+  max-width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.box span {
+  font-family: Arial, sans-serif;
+  font-size: 0.9em;
+}
+
+.box .btn {
+  width: 240px;
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+.empty {
+  margin: 60px 20px;
+  font-size: 24px;
+  text-align: center;
+}

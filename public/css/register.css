@@ -1,0 +1,71 @@
+body {
+  background: #fdcd3b;
+}
+
+header {
+  position: relative;
+  text-align: center;
+}
+
+header .back-home {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+header h1 {
+  padding: 0 140px;
+  color: #ff7200;
+  font-size: 50px;
+  letter-spacing: 2px;
+}
+
+#message {
+  margin-bottom: 18px;
+  padding: 14px;
+  background: #f1f1f1;
+  color: black;
+  border-radius: 3px;
+}
+
+#message h3 {
+  font-size: 16px;
+}
+
+#message p {
+  padding-top: 8px;
+  color: #c00;
+}
+
+#message p::before {
+  content: '✖ ';
+}
+
+#message p.valid {
+  color: green;
+}
+
+#message p.valid::before {
+  content: '✔ ';
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 50px;
+  margin-bottom: 18px;
+  border: none;
+}
+
+legend {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  header h1 {
+    padding: 65px 10px 0;
+    font-size: 32px;
+  }
+}

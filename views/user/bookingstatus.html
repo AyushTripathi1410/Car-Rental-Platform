@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOKING STATUS</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <style>
+    header { max-width: 1100px; margin: auto; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 15px 140px; }
+    header .btn { width: 200px; color: white; border-radius: 5px; font-weight: bold; }
+    header h2 { font-size: 35px; }
+    .box { width: min(700px, calc(100% - 24px)); margin: 20px auto; padding: 25px; background: #fdfafa; border-radius: 4px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); }
+    .box h1 { padding: 12px 0; font-size: 36px; }
+  </style>
+</head>
+<body class="car-bg">
+  <header>
+    <a class="btn" href="/cardetails.html">Go to Home</a>
+    <h2>HELLO! <span data-username></span></h2>
+  </header>
+
+  <div class="box" id="box" hidden>
+    <h1>CAR NAME : <span id="car"></span></h1>
+    <h1>NO OF DAYS : <span id="days"></span></h1>
+    <h1>BOOKING STATUS : <span id="status"></span></h1>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script>
+    api('GET', '/api/bookings/latest')
+      .then((booking) => {
+        document.getElementById('car').textContent = booking.car.name;
+        document.getElementById('days').textContent = booking.duration;
+        document.getElementById('status').textContent = booking.status;
+        document.getElementById('box').hidden = false;
+      })
+      .catch((err) => {
+        alert(err.message);
+        location.replace('/cardetails.html');
+      });
+  </script>
+</body>
+</html>

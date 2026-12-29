@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAR RENTAL</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/index.css">
+</head>
+<body class="car-bg">
+  <nav class="navbar">
+    <h2 class="logo">CaRs</h2>
+    <ul class="menu">
+      <li><a href="/">HOME</a></li>
+      <li><a href="/aboutus.html">ABOUT</a></li>
+      <li><a href="/cardetails.html">SERVICES</a></li>
+      <li><a href="/contactus.html">CONTACT</a></li>
+      <li><a class="btn" href="/adminlogin.html">ADMIN LOGIN</a></li>
+    </ul>
+  </nav>
+
+  <main class="content">
+    <section>
+      <h1>Rent Your <br><span>Dream Car</span></h1>
+      <p class="par">
+        Live the life of Luxury.<br>
+        Just rent a car of your wish from our vast collection.<br>
+        Enjoy every moment with your family<br>
+        Join us to make this family vast.
+      </p>
+      <a class="btn" href="/register.html">JOIN US</a>
+    </section>
+
+    <form class="login" id="login">
+      <h2>Login Here</h2>
+      <input type="email" name="email" placeholder="Enter Email Here" aria-label="Email" autocomplete="email" required>
+      <input type="password" name="password" placeholder="Enter Password Here" aria-label="Password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Login</button>
+      <p>Don't have an account?<br><a href="/register.html">Sign up</a> here</p>
+    </form>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script>
+    onSubmit(document.getElementById('login'), async (form) => {
+      await api('POST', '/api/login', formData(form));
+      location.replace('/cardetails.html');
+    });
+  </script>
+</body>
+</html>

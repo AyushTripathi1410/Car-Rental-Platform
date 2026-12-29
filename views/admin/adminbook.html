@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADMINISTRATOR</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="car-bg">
+  <nav class="navbar">
+    <h2 class="logo">CaRs</h2>
+    <ul class="menu">
+      <li><a href="/adminvehicle.html">VEHICLE MANAGEMENT</a></li>
+      <li><a href="/adminusers.html">USERS</a></li>
+      <li><a href="/admindash.html">FEEDBACKS</a></li>
+      <li><a href="/adminbook.html">BOOKING REQUEST</a></li>
+      <li><button class="logout" type="button" data-logout>LOGOUT</button></li>
+    </ul>
+  </nav>
+
+  <main>
+    <h1>BOOKINGS</h1>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>CAR ID</th><th>EMAIL</th><th>BOOK PLACE</th><th>BOOK DATE</th><th>DURATION</th><th>PHONE NUMBER</th>
+            <th>DESTINATION</th><th>RETURN DATE</th><th>BOOKING STATUS</th><th>APPROVE</th><th>CAR RETURNED</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+  <script>
+    showTable('/api/admin/bookings', (booking) => [
+      booking.car,
+      booking.user?.email,
+      booking.place,
+      booking.bookDate.slice(0, 10),
+      booking.duration,
+      booking.phone,
+      booking.destination,
+      booking.returnDate.slice(0, 10),
+      booking.status,
+      actionButton('APPROVE', 'POST', `/api/admin/bookings/${booking._id}/approve`),
+      actionButton('RETURNED', 'POST', `/api/admin/bookings/${booking._id}/return`),
+    ]);
+  </script>
+</body>
+</html>
